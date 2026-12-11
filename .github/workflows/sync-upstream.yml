@@ -112,14 +112,11 @@ jobs:
         if: steps.merge.outputs.conflict != '1'
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
 
-      - name: Verify imported CLI and personal adapter
+      - name: Verify imported CLI
         if: steps.merge.outputs.conflict != '1'
         run: |
           set -euo pipefail
-          bash -n skills/ry-image/scripts/generate.sh
           test -f skills/gpt-image/scripts/generate.py
-          test -L skills/ry-image/references
-          test -f skills/ry-image/prompt-from-image/SKILL.md
           uv run python -m py_compile src/gpt_image_cli/*.py
           uv run python -m unittest discover -s tests -v
 
